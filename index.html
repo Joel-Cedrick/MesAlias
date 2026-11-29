@@ -152,6 +152,7 @@ header { display: flex; align-items: center; gap: 14px; }
 .bar .btn { background: var(--surface); font-size: 14px; padding-inline: 10px; white-space: nowrap; }
 .bar .btn.primary { background: var(--accent); }
 .note { font-size: 13px; color: var(--muted); margin: 0; }
+.switch a { color: var(--accent); font-weight: 700; font-size: 14px; }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 30;
@@ -194,6 +195,7 @@ header { display: flex; align-items: center; gap: 14px; }
   <section class="wallet" id="wallet" aria-label="Mes cartes d'alias"></section>
 
   <p class="note" id="note">Touche une carte pour l'ouvrir. Avant de valider, vérifie que ta banque affiche bien le nom du bénéficiaire.</p>
+  <p class="note switch"><a href="MesaliasPi/">Voir en affichage liste</a></p>
 </div>
 
 <nav class="bar" aria-label="Partage">

@@ -211,6 +211,7 @@ const BANKS = {
 };
 const COUNTRIES = { CI: "Côte d'Ivoire", SN: "Sénégal", ML: "Mali", BF: "Burkina Faso", BJ: "Bénin", NE: "Niger", TG: "Togo", GW: "Guinée-Bissau" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PAGES = ["index.html", "MesaliasPi/index.html"];   // pages publiques à tenir à jour
 const DATA_RE = /(<script id="data" type="application\/json">)([\s\S]*?)(<\/script>)/;
 
 const $ = id => document.getElementById(id);
@@ -416,17 +417,22 @@ $("publish").addEventListener("click", async () => {
       data.photo = `photo.jpg?v=${Date.now()}`;
     }
 
-    /* Relit index.html juste avant d'écrire, pour ne rien écraser */
-    const f = await gh("index.html");
-    let text = b64dec(f.content);
+    /* Écrit les données dans les deux affichages (cartes et liste).
+       Chaque fichier est relu juste avant d'écrire, pour ne rien écraser. */
     const json = JSON.stringify(data).replace(/</g, "\\u003c");
-    text = text.replace(DATA_RE, (_, a, __, c) => a + json + c);
     const title = esc(`Payer ${data.name}`);
-    text = text.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-               .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`);
-    await gh("index.html", { method: "PUT", body: JSON.stringify({
-      message: "Mise à jour des alias", content: b64enc(text), sha: f.sha
-    }) });
+    for (const path of PAGES) {
+      const f = await gh(path);
+      if (!f) continue;
+      let text = b64dec(f.content);
+      if (!DATA_RE.test(text)) continue;
+      text = text.replace(DATA_RE, (_, a, __, c) => a + json + c)
+                 .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+                 .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`);
+      await gh(path, { method: "PUT", body: JSON.stringify({
+        message: `Mise à jour des alias (${path})`, content: b64enc(text), sha: f.sha
+      }) });
+    }
 
     published = clone(data); state = clone(data); photoDataUrl = null;
     store.del("alias-draft");

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payer Nontonwa Niamien</title>
+<meta name="description" content="Mes alias de paiement PI-SPI. Copie l'alias de ta banque et fais ton virement.">
+<meta property="og:title" content="Payer Nontonwa Niamien">
+<meta property="og:description" content="Mes alias de paiement PI-SPI. Copie l'alias de ta banque et fais ton virement.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f6b4f">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f7f6f2; --surface: #ffffff; --surface-2: #efeee9; --ink: #16202a; --muted: #5f6670;
+  --line: #e3e1da; --accent: #0f6b4f; --accent-ink: #ffffff; --gold: #c09a4a; --gold-soft: #f6ecd6; --gold-ink: #8a6420;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161b; --surface: #1a1f26; --surface-2: #232a33; --ink: #eef1f4; --muted: #a2aab4;
+    --line: #2a313b; --accent: #6cc5a3; --accent-ink: #0d1a15; --gold: #c9a45a; --gold-soft: #33291a; --gold-ink: #e0b968;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161b; --surface: #1a1f26; --surface-2: #232a33; --ink: #eef1f4; --muted: #a2aab4;
+  --line: #2a313b; --accent: #6cc5a3; --accent-ink: #0d1a15; --gold: #c9a45a; --gold-soft: #33291a; --gold-ink: #e0b968;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(28px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+}
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+.wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+button { font: inherit; color: inherit; }
+button:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.profile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.avatar {
+  width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin-bottom: 10px;
+  background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: 34px;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 6.5vw, 30px); line-height: 1.15; margin: 0; text-wrap: balance; }
+.profile .sub { color: var(--accent); font-weight: 600; font-size: 16px; margin: 0; }
+.hint { color: var(--muted); font-size: 14px; text-align: center; margin: 0 auto; max-width: 40ch; }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center;
+  padding: 14px 12px 14px 14px;
+}
+.card.pref { border: 1.5px solid var(--gold); }
+.logo {
+  width: 48px; height: 48px; border-radius: 12px; overflow: hidden;
+  display: grid; place-items: center; font-weight: 700; font-size: 16px;
+  box-shadow: inset 0 0 0 1px rgba(127,127,127,.25);
+}
+.logo img { width: 100%; height: 100%; object-fit: cover; }
+.info { min-width: 0; display: flex; flex-direction: column; gap: 2px; cursor: pointer; border-radius: 10px; }
+.badge {
+  align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--gold-ink);
+  background: var(--gold-soft); border-radius: 999px; padding: 2px 10px 2px 8px; margin-bottom: 4px;
+}
+.title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flag { width: 22px; height: 15px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.flag.CI { background: linear-gradient(90deg,#f77f00 0 33.3%,#fff 33.3% 66.6%,#009e60 66.6%); }
+.flag.SN { background: linear-gradient(90deg,#00853f 0 33.3%,#fdef42 33.3% 66.6%,#e31b23 66.6%); }
+.flag.ML { background: linear-gradient(90deg,#14b53a 0 33.3%,#fcd116 33.3% 66.6%,#ce1126 66.6%); }
+.flag.BF { background: linear-gradient(180deg,#ef2b2d 0 50%,#009e49 50%); }
+.flag.NE { background: linear-gradient(180deg,#e05206 0 33.3%,#fff 33.3% 66.6%,#0db02b 66.6%); }
+.flag.TG { background: repeating-linear-gradient(180deg,#006a4e 0 3px,#ffce00 3px 6px); }
+.flag.BJ { background: linear-gradient(90deg,#008751 0 40%,transparent 40%), linear-gradient(180deg,#fcd116 0 50%,#e8112d 50%); }
+.flag.GW { background: linear-gradient(90deg,#ce1126 0 33.3%,transparent 33.3%), linear-gradient(180deg,#fcd116 0 50%,#009e49 50%); }
+.bank { font-weight: 700; font-size: 16px; }
+.type { color: var(--muted); font-size: 13px; }
+.alias { font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; line-height: 1.45; opacity: .9; }
+.copy {
+  width: 44px; height: 44px; border-radius: 12px; border: 0; cursor: pointer;
+  background: var(--surface-2); color: var(--ink); display: grid; place-items: center;
+  transition: background .2s ease, color .2s ease, transform .12s ease;
+}
+.copy svg { width: 19px; height: 19px; }
+.copy:active { transform: scale(.92); }
+.copy.done { background: var(--accent); color: var(--accent-ink); }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+.btn {
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font-weight: 600; font-size: 16px; border-radius: 999px; padding: 12px 22px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform .12s ease;
+}
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.note { font-size: 13px; color: var(--muted); text-align: center; margin: 14px auto 0; max-width: 42ch; }
+.switch { text-align: center; font-size: 14px; }
+.switch a { color: var(--accent); font-weight: 600; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 18px; padding: 26px 20px; text-align: center; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px;
+  padding: 10px 18px; border-radius: 999px; transition: all .25s ease; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.sheet-bg { position: fixed; inset: 0; z-index: 20; background: rgba(6,10,12,.5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet {
+  width: 100%; max-width: 520px; background: var(--surface); border-radius: 24px 24px 0 0; text-align: center;
+  padding: 12px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.grip { width: 40px; height: 5px; border-radius: 3px; background: var(--line); }
+.sheet h2 { font-family: var(--display); font-size: 21px; margin: 4px 0 0; }
+.qr-tile { background: #fff; padding: 14px; border-radius: 18px; border: 1px solid var(--line); min-width: 228px; min-height: 228px; display: grid; place-items: center; color: #16202a; }
+.qr-tile img, .qr-tile canvas { display: block; width: 200px; height: 200px; }
+.sheet .alias { text-align: center; max-width: 30ch; }
+.sheet .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+
+@media (max-width: 370px) {
+  .card { grid-template-columns: 42px 1fr auto; gap: 10px; }
+  .logo { width: 42px; height: 42px; }
+  .alias { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="profile">
+    <div class="avatar" id="avatar"></div>
+    <h1 id="name"></h1>
+    <p class="sub">Mes alias de paiement</p>
+  </section>
+
+  <p class="hint" id="hint">Touche un alias pour voir son QR code, ou le bouton de droite pour le copier.</p>
+
+  <section class="list" id="list" aria-label="Mes alias"></section>
+
+  <div class="actions" id="actions">
+    <button class="btn primary" id="share-link" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      Partager
+    </button>
+    <button class="btn" id="copy-all" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+      Tout copier
+    </button>
+    <button class="btn" id="page-qr" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg>
+      QR code
+    </button>
+  </div>
+
+  <p class="note">Avant de valider un virement, vérifie que ta banque affiche bien le nom de la personne que tu veux payer.</p>
+  <p class="switch"><a href="../">Voir en affichage cartes</a></p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet-bg" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grip"></div>
+    <h2 id="sheet-title"></h2>
+    <div class="qr-tile"><div id="qr"></div></div>
+    <div class="alias" id="sheet-alias"></div>
+    <div class="row">
+      <button class="btn primary" id="sheet-copy" type="button">Copier</button>
+      <button class="btn" id="sheet-close" type="button">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Données de la page : modifiées par admin.html, ne pas renommer la balise -->
+<script id="data" type="application/json">{"name":"Nontonwa Niamien","photo":null,"aliases":[{"bank":"coris","country":"CI","alias":"fc9db35a-bcc9-46fc-87a8-6ea42b644fb6"},{"bank":"djamo","country":"CI","alias":"847a6400-7838-4b97-9289-bdac4eab40ff","preferred":true},{"bank":"wave","country":"CI","alias":"b178bacd-e24c-44d0-b88c-5ad5a72d662c"},{"bank":"orange","country":"CI","alias":"f3e7133a-a9d3-445f-b1ce-f527c70047bc"},{"bank":"other","country":"CI","alias":"803fcf38-ea01-44c0-b709-233cef66d83f","bankName":"Mansa Bank"}]}</script>
+
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+
+/* Même catalogue que ../index.html */
+const BANKS = {
+  djamo:   { name: "Djamo",            bg: "#111111", fg: "#ffffff", mark: "d" },
+  wave:    { name: "Wave",             bg: "#1dc8f2", fg: "#06223a", mark: "W" },
+  orange:  { name: "Orange Money",     bg: "#ff7900", fg: "#ffffff", mark: "OM" },
+  moov:    { name: "Moov Money",       bg: "#0a67c2", fg: "#ffffff", mark: "MM" },
+  mtn:     { name: "MTN MoMo",         bg: "#ffcb05", fg: "#0e1118", mark: "M" },
+  bridge:  { name: "Bridge Bank",      bg: "#ffffff", fg: "#d42a2f", mark: "BB", border: true },
+  ecobank: { name: "Ecobank",          bg: "#0089c7", fg: "#ffffff", mark: "E" },
+  sgci:    { name: "Société Générale", bg: "#e60028", fg: "#ffffff", mark: "SG" },
+  nsia:    { name: "NSIA Banque",      bg: "#0d3b7a", fg: "#ffffff", mark: "N" },
+  coris:   { name: "Coris Bank",       bg: "#1f6f3a", fg: "#ffffff", mark: "C" },
+  other:   { name: "Autre",            bg: "#3a3f52", fg: "#ffffff", mark: "•" }
+};
+const COUNTRIES = { CI: "Côte d'Ivoire", SN: "Sénégal", ML: "Mali", BF: "Burkina Faso", BJ: "Bénin", NE: "Niger", TG: "Togo", GW: "Guinée-Bissau" };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const bankOf = a => Object.assign({}, BANKS[a.bank] || BANKS.other, a.bankName ? { name: a.bankName } : {});
+const asset = p => /^(https?:|data:|\/)/.test(p) ? p : "../" + p;   // fichiers du dossier parent
+const ICON = {
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+
+/* Thème : suit le téléphone, ou le choix fait sur l'affichage cartes */
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+/* Profil */
+const initials = (DATA.name || "?").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+$("avatar").innerHTML = DATA.photo ? `<img src="${esc(asset(DATA.photo))}" alt="" width="96" height="96">` : esc(initials);
+$("name").textContent = DATA.name;
+
+/* Liste */
+const list = (DATA.aliases || []).filter(a => a.alias).sort((a, b) => (b.preferred ? 1 : 0) - (a.preferred ? 1 : 0));
+if (!list.length) {
+  $("list").innerHTML = `<div class="empty">Aucun alias pour l'instant.</div>`;
+  $("hint").hidden = true; $("actions").hidden = true;
+}
+list.forEach((a, i) => {
+  const b = bankOf(a);
+  const card = document.createElement("article");
+  card.className = "card" + (a.preferred ? " pref" : "");
+  const logo = b.logo ? `<img src="${esc(asset(b.logo))}" alt="" width="48" height="48">` : `<span>${esc(b.mark)}</span>`;
+  card.innerHTML = `
+    <div class="logo" style="background:${b.bg};color:${b.fg};${b.border ? "box-shadow:inset 0 0 0 1px var(--line)" : ""}" aria-hidden="true">${logo}</div>
+    <div class="info" tabindex="0" role="button" aria-label="Voir le QR code ${esc(b.name)}">
+      ${a.preferred ? `<span class="badge">★ Préféré</span>` : ""}
+      <div class="title-row">
+        <span class="flag ${esc(a.country)}" title="${esc(COUNTRIES[a.country] || a.country)}"></span>
+        <span class="bank">${esc(b.name)}</span>
+        <span class="type">· Alias PI-SPI</span>
+      </div>
+      <div class="alias">${esc(a.alias)}</div>
+    </div>
+    <button class="copy" type="button" aria-label="Copier l'alias ${esc(b.name)}">${ICON.copy}</button>`;
+  $("list").appendChild(card);
+  const btn = card.querySelector(".copy");
+  btn.addEventListener("click", () => copyText(a.alias, `Alias ${b.name} copié`, btn));
+  const info = card.querySelector(".info");
+  const open = () => openSheet(`${b.name} · ${COUNTRIES[a.country] || a.country}`, a.alias, a.alias);
+  info.addEventListener("click", open);
+  info.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+});
+
+/* Copier / partager */
+function copyText(text, msg, btn) {
+  const ok = () => {
+    showToast(msg);
+    if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+    if (btn) {
+      btn.classList.add("done"); btn.innerHTML = ICON.check;
+      setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = ICON.copy; }, 1600);
+    }
+  };
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const done = document.execCommand("copy"); ta.remove();
+      if (done) return ok();
+    } catch (e) {}
+    showToast("Copie impossible, appuie longuement sur l'alias");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
+  else fallback();
+}
+const pageUrl = () => location.href.split("#")[0].split("?")[0];
+function allText() {
+  const lines = list.map(a => `• ${bankOf(a).name} (${COUNTRIES[a.country] || a.country}) : ${a.alias}`);
+  return `Alias PI-SPI de ${DATA.name}\n\n${lines.join("\n")}\n\nMa page : ${pageUrl()}`;
+}
+$("share-link").addEventListener("click", async () => {
+  if (navigator.share) {
+    try { await navigator.share({ title: `Payer ${DATA.name}`, text: "Mes alias de paiement PI-SPI", url: pageUrl() }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  copyText(pageUrl(), "Lien copié");
+});
+$("copy-all").addEventListener("click", () => copyText(allText(), "Tous les alias copiés"));
+$("page-qr").addEventListener("click", () => openSheet("Ma page d'alias", pageUrl(), pageUrl()));
+
+/* QR : librairie chargée seulement au premier QR demandé */
+let qrLib, sheetValue = "";
+function loadQR() {
+  if (window.QRCode) return Promise.resolve();
+  return qrLib || (qrLib = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    s.onload = res; s.onerror = () => { qrLib = null; rej(); };
+    document.head.appendChild(s);
+  }));
+}
+function openSheet(title, value, display) {
+  sheetValue = value;
+  $("sheet-title").textContent = title;
+  $("sheet-alias").textContent = display;
+  const box = $("qr"); box.textContent = "…";
+  loadQR().then(() => {
+    box.innerHTML = "";
+    new QRCode(box, { text: value, width: 400, height: 400, colorDark: "#16202a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  }).catch(() => { box.textContent = "QR indisponible"; });
+  $("sheet").hidden = false; $("sheet-copy").focus();
+}
+const closeSheet = () => { $("sheet").hidden = true; };
+$("sheet-close").addEventListener("click", closeSheet);
+$("sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+$("sheet-copy").addEventListener("click", () => copyText(sheetValue, "Copié"));
+
+let tt;
+function showToast(m) {
+  const t = $("toast"); t.textContent = m; t.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {}));
+}
+</script>
+</body>
+</html>
