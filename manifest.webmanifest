@@ -1,0 +1,14 @@
+{
+  "name": "Mes alias PI-SPI",
+  "short_name": "Mes alias",
+  "description": "Mes alias de paiement PI-SPI, à copier en un geste.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eceef3",
+  "theme_color": "#5b3df5",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
